@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: urlshortener-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  gateway:
+    build: ./src/gateway/Gateway
+    environment:
+        ASPNETCORE_ENVIRONMENT: Development
+        ASPNETCORE_URLS: http://+:8080
+    depends_on:
+        - link-service
+        - analytics-service
+    ports:
+        - "8080:8080"
+
+  link-service:
+    build: ./src/services/LinkService
+    environment:
+      ConnectionStrings__Default: ${LINKSERVICE_DB}
+      Analytics__BaseUrl: ${ANALYTICS_BASEURL}
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8081
+    ports: ["8081:8081"]
+
+  analytics-service:
+    build: ./src/services/AnalyticsService
+    environment:
+      ConnectionStrings__Default: ${ANALYTICSSERVICE_DB}
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8082
+    ports: ["8082:8082"]
+
+volumes:
+  pgdata:

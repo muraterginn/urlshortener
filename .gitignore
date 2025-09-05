@@ -1,0 +1,71 @@
+# Ignore .env files
+.env
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+bin/
+obj/
+[Bb]uild/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+
+# Visual Studio cache/options
+.vs/
+*.vc.db
+*.VC.opendb
+
+# DotCover
+.idea/
+*.dotCover
+
+# Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# Publish outputs
+*.Publish.xml
+publish/
+
+# Docker
+*.pid
+*.seed
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Rider / JetBrains
+.idea/
+
+# Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+*.nuspec
+*.dll
+*.exe
+
+# Coverage
+coverage/
+*.coverage
+*.coveragexml
+
+# Temporary / backup files
+*.swp
+*.tmp
+*.bak
+*.old
+
+# EF Core migrations (excluded because they are auto-generated)
+Migrations/

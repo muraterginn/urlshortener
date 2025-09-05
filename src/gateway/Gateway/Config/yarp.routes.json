@@ -1,0 +1,42 @@
+{
+  "ReverseProxy": {
+    "Routes": {
+      "link-service-api-root": {
+        "ClusterId": "link-service",
+        "Match": { "Path": "/api/links" }
+      },
+      "link-service-api": {
+        "ClusterId": "link-service",
+        "Match": { "Path": "/api/links/{**catch-all}" }
+      },
+      "link-service-redirect": {
+        "ClusterId": "link-service",
+        "Match": { "Path": "/r/{**catch-all}" }
+      },
+      "analytics-service-api-root": {
+        "ClusterId": "analytics-service",
+        "Match": { "Path": "/api/analytics" }
+      },
+      "analytics-service-api": {
+        "ClusterId": "analytics-service",
+        "Match": { "Path": "/api/analytics/{**catch-all}" }
+      },
+      "analytics-service-clicks": {
+        "ClusterId": "analytics-service",
+        "Match": { "Path": "/api/clicks" }
+      }
+    },
+    "Clusters": {
+      "link-service": {
+        "Destinations": {
+          "d1": { "Address": "http://link-service:8081/" }
+        }
+      },
+      "analytics-service": {
+        "Destinations": {
+          "d1": { "Address": "http://analytics-service:8082/" }
+        }
+      }
+    }
+  }
+}
